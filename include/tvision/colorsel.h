@@ -23,6 +23,8 @@
 #if !defined( __COLOR_COMMAND_CODES )
 #define __COLOR_COMMAND_CODES
 
+#include <tvision/tvexport.h>
+
 const int
   cmColorForegroundChanged = 71,
   cmColorBackgroundChanged = 72,
@@ -45,7 +47,7 @@ TColorGroup& operator + ( TColorGroup& g1, TColorGroup& g2 ) noexcept;
 
 class _FAR TColorGroup;
 
-class TColorItem
+class TV_EXPORT TColorItem
 {
 
 public:
@@ -67,7 +69,7 @@ public:
 
 class _FAR TColorItem;
 
-class TColorGroup
+class TV_EXPORT TColorGroup
 {
 
 public:
@@ -84,7 +86,7 @@ public:
 
 };
 
-class TColorIndex
+class TV_EXPORT TColorIndex
 {
 public:
     uchar groupIndex;
@@ -101,7 +103,7 @@ public:
 class _FAR TRect;
 struct _FAR TEvent;
 
-class TColorSelector : public TView
+class TV_EXPORT TColorSelector : public TView
 {
 
 public:
@@ -158,7 +160,7 @@ inline opstream& operator << ( opstream& os, TColorSelector* cl )
 class _FAR TRect;
 struct _FAR TEvent;
 
-class TMonoSelector : public TCluster
+class TV_EXPORT TMonoSelector : public TCluster
 {
 
 public:
@@ -211,7 +213,7 @@ inline opstream& operator << ( opstream& os, TMonoSelector* cl )
 class _FAR TRect;
 struct _FAR TEvent;
 
-class TColorDisplay : public TView
+class TV_EXPORT TColorDisplay : public TView
 {
 
 public:
@@ -266,7 +268,7 @@ class _FAR TScrollBar;
 class _FAR TColorGroup;
 class _FAR TColorItem;
 
-class TColorGroupList : public TListViewer
+class TV_EXPORT TColorGroupList : public TListViewer
 {
 
 public:
@@ -333,7 +335,7 @@ class _FAR TScrollBar;
 class _FAR TColorItem;
 struct _FAR TEvent;
 
-class TColorItemList : public TListViewer
+class TV_EXPORT TColorItemList : public TListViewer
 {
 
 public:
@@ -391,7 +393,7 @@ class _FAR TColorSelector;
 class _FAR TMonoSelector;
 class _FAR TPalette;
 
-class TColorDialog : public TDialog
+class TV_EXPORT TColorDialog : public TDialog
 {
 
 public:

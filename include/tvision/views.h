@@ -24,6 +24,8 @@
 #if !defined( __COMMAND_CODES )
 #define __COMMAND_CODES
 
+#include <tvision/tvexport.h>
+
 const ushort
 
 //  Standard command codes
@@ -204,7 +206,7 @@ const ushort
 #if defined( Uses_TCommandSet ) && !defined( __TCommandSet )
 #define __TCommandSet
 
-class TCommandSet
+class TV_EXPORT TCommandSet
 {
 
 public:
@@ -287,7 +289,7 @@ inline int TCommandSet::mask( int cmd ) noexcept
 #if defined( Uses_TPalette ) && !defined( __TPalette )
 #define __TPalette
 
-class TPalette
+class TV_EXPORT TPalette
 {
 
 public:
@@ -337,7 +339,7 @@ class _FAR TRect;
 struct _FAR TEvent;
 class _FAR TGroup;
 
-class TView : public TObject, public TStreamable
+class TV_EXPORT TView : public TObject, public TStreamable
 {
 
 public:
@@ -550,7 +552,7 @@ class _FAR TRect;
 struct _FAR TEvent;
 class _FAR TDrawBuffer;
 
-class TFrame : public TView
+class TV_EXPORT TFrame : public TView
 {
 
 public:
@@ -619,7 +621,7 @@ struct _FAR TEvent;
 
 typedef char TScrollChars[5];
 
-class TScrollBar : public TView
+class TV_EXPORT TScrollBar : public TView
 {
 
 public:
@@ -699,7 +701,7 @@ class _FAR TRect;
 class _FAR TScrollBar;
 struct _FAR TEvent;
 
-class TScroller : public TView
+class TV_EXPORT TScroller : public TView
 {
 
 public:
@@ -778,7 +780,7 @@ class _FAR TRect;
 class _FAR TScrollBar;
 struct _FAR TEvent;
 
-class TListViewer : public TView
+class TV_EXPORT TListViewer : public TView
 {
 
     static const char * _NEAR emptyText;
@@ -847,7 +849,7 @@ inline opstream& operator << ( opstream& os, TListViewer* cl )
 
 class _FAR TView;
 
-class TGroup : public TView
+class TV_EXPORT TGroup : public TView
 {
 
 public:
@@ -966,7 +968,7 @@ struct _FAR TEvent;
 class _FAR TFrame;
 class _FAR TScrollBar;
 
-class TWindowInit
+class TV_EXPORT TWindowInit
 {
 
 public:
@@ -993,7 +995,7 @@ protected:
 /*        8 = Reserved                                                    */
 /* ---------------------------------------------------------------------- */
 
-class TWindow: public TGroup, public virtual TWindowInit
+class TV_EXPORT TWindow: public TGroup, public virtual TWindowInit
 {
 
 public:

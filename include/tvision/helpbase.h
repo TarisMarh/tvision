@@ -17,6 +17,8 @@
 #if !defined( __HELPBASE_H )
 #define __HELPBASE_H
 
+#include <tvision/tvexport.h>
+
 const int32_t magicHeader = 0x46484246L; //"FBHF"
 
 #define cHelpViewer "\x06\x07\x08"
@@ -24,7 +26,7 @@ const int32_t magicHeader = 0x46484246L; //"FBHF"
 
 // TParagraph
 
-class TParagraph
+class TV_EXPORT TParagraph
 {
 
 public:
@@ -39,7 +41,7 @@ public:
 
 // TCrossRef
 
-class TCrossRef
+class TV_EXPORT TCrossRef
 {
 
 public:
@@ -54,7 +56,7 @@ public:
 
 typedef void (*TCrossRefHandler) ( opstream&, int );
 
-class THelpTopic: public TObject, public TStreamable
+class TV_EXPORT THelpTopic: public TObject, public TStreamable
 {
 
 public:
@@ -119,7 +121,7 @@ inline opstream& operator << ( opstream& os, THelpTopic* cl )
 
 // THelpIndex
 
-class THelpIndex : public TObject, public TStreamable
+class TV_EXPORT THelpIndex : public TObject, public TStreamable
 {
 public:
 
@@ -164,7 +166,7 @@ inline opstream& operator << ( opstream& os, THelpIndex* cl )
 
 // THelpFile
 
-class THelpFile : public TObject
+class TV_EXPORT THelpFile : public TObject
 {
 
     static const char * _NEAR invalidContext;
@@ -191,8 +193,8 @@ private:
 
 };
 
-extern void notAssigned( opstream& s, int value );
+extern TV_EXPORT void notAssigned( opstream& s, int value );
 
-extern TCrossRefHandler crossRefHandler;
+extern TV_EXPORT TCrossRefHandler crossRefHandler;
 
 #endif  // __HELPBASE_H

@@ -16,7 +16,7 @@
 #define Uses_TStreamableClass
 #include <tvision/tv.h>
 
-TStreamableClass RMultiCheckBoxes( TMultiCheckBoxes::name,
+TV_EXPORT TStreamableClass RMultiCheckBoxes( TMultiCheckBoxes::name,
                                    TMultiCheckBoxes::build,
                                    __DELTA(TMultiCheckBoxes)
                                  );

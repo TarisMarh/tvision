@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   OUTLINE.H                                                             */
@@ -31,7 +32,7 @@ const int
 const int
   cmOutlineItemSelected = 301;
 
-class TNode
+class TV_EXPORT TNode
 {
 public:
     TNode(TStringView aText) noexcept;
@@ -82,7 +83,7 @@ typedef Boolean (*TOutlineVisitor)( TOutlineViewer*, TNode*,
 typedef Boolean (*TOutlineVisitorNoArg)( TOutlineViewer*, TNode*,
                                          int, int, long, ushort );
 
-class TOutlineViewer : public TScroller
+class TV_EXPORT TOutlineViewer : public TScroller
 {
 public:
     TOutlineViewer(const TRect& bounds, TScrollBar* aHScrollBar,
@@ -158,7 +159,7 @@ class _FAR TRect;
 class _FAR TScrollBar;
 struct _FAR TEvent;
 
-class TOutline : public TOutlineViewer
+class TV_EXPORT TOutline : public TOutlineViewer
 {
 public:
     TOutline(const TRect& bounds, TScrollBar* aHScrollBar, TScrollBar* aVScrollBar,

@@ -18,7 +18,7 @@
 __link( RView )
 __link( RScrollBar )
 
-TStreamableClass RListViewer( TListViewer::name,
+TV_EXPORT TStreamableClass RListViewer( TListViewer::name,
                               TListViewer::build,
                               __DELTA(TListViewer)
                             );

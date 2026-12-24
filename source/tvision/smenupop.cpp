@@ -16,7 +16,7 @@
 #define Uses_TStreamableClass
 #include <tvision/tv.h>
 
-TStreamableClass RMenuPopup( TMenuPopup::name,
+TV_EXPORT TStreamableClass RMenuPopup( TMenuPopup::name,
                            TMenuPopup::build,
                            __DELTA(TMenuPopup)
                          );

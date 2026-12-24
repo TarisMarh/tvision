@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   TTEXT.H                                                               */
@@ -16,7 +17,7 @@ struct TTextMetrics
     uint graphemeCount; // Number of non-combining characters.
 };
 
-class TText
+class TV_EXPORT TText
 {
 public:
 

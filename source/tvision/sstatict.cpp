@@ -17,7 +17,7 @@
 #include <tvision/tv.h>
 __link( RView )
 
-TStreamableClass RStaticText( TStaticText::name,
+TV_EXPORT TStreamableClass RStaticText( TStaticText::name,
                               TStaticText::build,
                               __DELTA(TStaticText)
                             );

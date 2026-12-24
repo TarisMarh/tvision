@@ -62,6 +62,8 @@
 
 #define _TV_VERSION 0x0200
 
+#include <tvision/tvexport.h>
+
 #define Uses_EventCodes
 #define Uses_ViewCommands
 #define __INC_TKEYS_H

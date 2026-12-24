@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   TVOBJS.H                                                              */
@@ -32,7 +33,7 @@
 #include <stddef.h>
 #endif  // __STDDEF_H
 
-class TObject
+class TV_EXPORT TObject
 {
 
 public:
@@ -58,7 +59,7 @@ inline void TObject::destroy( TObject *o )
 #if defined( Uses_TNSCollection ) && !defined( __TNSCollection )
 #define __TNSCollection
 
-class TNSCollection : public TObject
+class TV_EXPORT TNSCollection : public TObject
 {
 
 public:
@@ -115,7 +116,7 @@ private:
 #if defined( Uses_TNSSortedCollection ) && !defined( __TNSSortedCollection )
 #define __TNSSortedCollection
 
-class TNSSortedCollection: public virtual TNSCollection
+class TV_EXPORT TNSSortedCollection: public virtual TNSCollection
 {
 
 public:

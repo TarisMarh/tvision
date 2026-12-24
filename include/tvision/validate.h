@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   VALIDATE.H                                                            */
@@ -37,7 +38,7 @@ enum TVTransfer {vtDataSize, vtSetData, vtGetData};
 // Abstract TValidator object
 
 
-class TValidator : public TObject, public TStreamable
+class TV_EXPORT TValidator : public TObject, public TStreamable
 {
 public:
     TValidator() noexcept;
@@ -77,7 +78,7 @@ enum TPicResult {prComplete, prIncomplete, prEmpty, prError, prSyntax,
 // TPXPictureValidator
 
 
-class TPXPictureValidator : public TValidator
+class TV_EXPORT TPXPictureValidator : public TValidator
 {
 
     static const char * _NEAR errorMsg;
@@ -136,7 +137,7 @@ inline opstream& operator << ( opstream& os, TValidator* v )
 
 // TFilterValidator
 
-class TFilterValidator : public TValidator
+class TV_EXPORT TFilterValidator : public TValidator
 {
 
     static const char * _NEAR errorMsg;
@@ -182,7 +183,7 @@ inline opstream& operator << ( opstream& os, TFilterValidator* v )
 // TRangeValidator
 
 
-class TRangeValidator : public TFilterValidator
+class TV_EXPORT TRangeValidator : public TFilterValidator
 {
 
     static const char * _NEAR validUnsignedChars;
@@ -229,7 +230,7 @@ inline opstream& operator << ( opstream& os, TRangeValidator* v )
 
 // TLookupValidator
 
-class TLookupValidator : public TValidator
+class TV_EXPORT TLookupValidator : public TValidator
 {
 public:
     TLookupValidator() noexcept {};
@@ -261,7 +262,7 @@ inline opstream& operator << ( opstream& os, TLookupValidator* v )
 
 // TStringLookupValidator
 
-class TStringLookupValidator : public TLookupValidator
+class TV_EXPORT TStringLookupValidator : public TLookupValidator
 {
 
     static const char * _NEAR errorMsg;

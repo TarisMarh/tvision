@@ -16,6 +16,8 @@
 #if !defined( __UTIL_H )
 #define __UTIL_H
 
+#include <tvision/tvexport.h>
+
 #include <stdarg.h>
 
 constexpr int min( int a, int b )
@@ -43,63 +45,63 @@ constexpr const T& max( const T& a, const T& b )
 }
 #endif  // __MINMAX_DEFINED
 
-void fexpand( char *rpath ) noexcept;
-void fexpand( char *rpath, const char *relativeTo ) noexcept;
+TV_EXPORT void fexpand( char *rpath ) noexcept;
+TV_EXPORT void fexpand( char *rpath, const char *relativeTo ) noexcept;
 
 class TStringView;
-char hotKey( TStringView s ) noexcept;
-ushort ctrlToArrow( ushort keyCode ) noexcept;
-char getAltChar( ushort keyCode ) noexcept;
-ushort getAltCode( char ch ) noexcept;
-char getCtrlChar( ushort keyCode ) noexcept;
-ushort getCtrlCode( uchar ch ) noexcept;
+TV_EXPORT char hotKey( TStringView s ) noexcept;
+TV_EXPORT ushort ctrlToArrow( ushort keyCode ) noexcept;
+TV_EXPORT char getAltChar( ushort keyCode ) noexcept;
+TV_EXPORT ushort getAltCode( char ch ) noexcept;
+TV_EXPORT char getCtrlChar( ushort keyCode ) noexcept;
+TV_EXPORT ushort getCtrlCode( uchar ch ) noexcept;
 
 struct _FAR KeyDownEvent;
-TStringView hotKeyStr( TStringView s ) noexcept;
-TStringView getAltCharStr( const KeyDownEvent & ) noexcept;
-TStringView getCtrlCharStr( const KeyDownEvent & ) noexcept;
+TV_EXPORT TStringView hotKeyStr( TStringView s ) noexcept;
+TV_EXPORT TStringView getAltCharStr( const KeyDownEvent & ) noexcept;
+TV_EXPORT TStringView getCtrlCharStr( const KeyDownEvent & ) noexcept;
 
-ushort historyCount( uchar id ) noexcept;
-const char *historyStr( uchar id, int index ) noexcept;
-void historyAdd( uchar id, TStringView ) noexcept;
+TV_EXPORT ushort historyCount( uchar id ) noexcept;
+TV_EXPORT const char *historyStr( uchar id, int index ) noexcept;
+TV_EXPORT void historyAdd( uchar id, TStringView ) noexcept;
 
-int cstrlen( TStringView ) noexcept;
-int strwidth( TStringView ) noexcept;
+TV_EXPORT int cstrlen( TStringView ) noexcept;
+TV_EXPORT int strwidth( TStringView ) noexcept;
 
 class _FAR TView;
-void *message( TView *receiver, ushort what, ushort command, void *infoPtr );
+TV_EXPORT void *message( TView *receiver, ushort what, ushort command, void *infoPtr );
 
 class _FAR TPoint;
 class _FAR TGroup;
 class _FAR TMenu;
 class _FAR TMenuItem;
-ushort popupMenu(TPoint where, TMenuItem &aMenu, TGroup * = 0);
+TV_EXPORT ushort popupMenu(TPoint where, TMenuItem &aMenu, TGroup * = 0);
 
-Boolean lowMemory() noexcept;
+TV_EXPORT Boolean lowMemory() noexcept;
 
-char *newStr( TStringView ) noexcept;
-char *formatStr( const char _FAR *format, ... ) noexcept;
-char *vFormatStr( const char _FAR *format, va_list args ) noexcept;
+TV_EXPORT char *newStr( TStringView ) noexcept;
+TV_EXPORT char *formatStr( const char _FAR *format, ... ) noexcept;
+TV_EXPORT char *vFormatStr( const char _FAR *format, va_list args ) noexcept;
 
-Boolean driveValid( char drive ) noexcept;
-Boolean isDir( const char *str ) noexcept;
-Boolean pathValid( const char *path ) noexcept;
-Boolean validFileName( const char *fileName ) noexcept;
-void getCurDir( char *dir, char drive = -1 ) noexcept;
-Boolean getHomeDir( char *drive, char *dir ) noexcept;
-Boolean isWild( const char *f ) noexcept;
+TV_EXPORT Boolean driveValid( char drive ) noexcept;
+TV_EXPORT Boolean isDir( const char *str ) noexcept;
+TV_EXPORT Boolean pathValid( const char *path ) noexcept;
+TV_EXPORT Boolean validFileName( const char *fileName ) noexcept;
+TV_EXPORT void getCurDir( char *dir, char drive = -1 ) noexcept;
+TV_EXPORT Boolean getHomeDir( char *drive, char *dir ) noexcept;
+TV_EXPORT Boolean isWild( const char *f ) noexcept;
 
-size_t strnzcpy( char *dst, TStringView src, size_t dstSize ) noexcept;
-size_t strnzcat( char *dst, TStringView src, size_t dstSize ) noexcept;
+TV_EXPORT size_t strnzcpy( char *dst, TStringView src, size_t dstSize ) noexcept;
+TV_EXPORT size_t strnzcat( char *dst, TStringView src, size_t dstSize ) noexcept;
 
 #include <tvision/compat/borland/iosfwd.h>
 
-void printKeyCode(ostream _FAR &, ushort keyCode);
-void printControlKeyState(ostream _FAR &, ushort controlKeyState);
-void printEventCode(ostream _FAR &, ushort eventCode);
-void printMouseButtonState(ostream _FAR &, ushort buttonState);
-void printMouseWheelState(ostream _FAR &, ushort wheelState);
-void printMouseEventFlags(ostream _FAR &, ushort eventFlags);
+TV_EXPORT void printKeyCode(ostream _FAR &, ushort keyCode);
+TV_EXPORT void printControlKeyState(ostream _FAR &, ushort controlKeyState);
+TV_EXPORT void printEventCode(ostream _FAR &, ushort eventCode);
+TV_EXPORT void printMouseButtonState(ostream _FAR &, ushort buttonState);
+TV_EXPORT void printMouseWheelState(ostream _FAR &, ushort wheelState);
+TV_EXPORT void printMouseEventFlags(ostream _FAR &, ushort eventFlags);
 
 #if defined( __BORLANDC__ )
 
@@ -109,12 +111,12 @@ int vsnprintf( char _FAR *buffer, size_t size, const char _FAR *format,
 
 #elif !defined( _WIN32 )
 
-int stricmp( const char *s1, const char *s2 ) noexcept;
-int strnicmp( const char *s1, const char *s2, size_t maxlen ) noexcept;
-char *strupr(char *s) noexcept;
-char *itoa( int value, char *buffer, int radix ) noexcept;
-char *ltoa( long value, char *buffer, int radix ) noexcept;
-char *ultoa( ulong value, char *buffer, int radix ) noexcept;
+TV_EXPORT int stricmp( const char *s1, const char *s2 ) noexcept;
+TV_EXPORT int strnicmp( const char *s1, const char *s2, size_t maxlen ) noexcept;
+TV_EXPORT char *strupr(char *s) noexcept;
+TV_EXPORT char *itoa( int value, char *buffer, int radix ) noexcept;
+TV_EXPORT char *ltoa( long value, char *buffer, int radix ) noexcept;
+TV_EXPORT char *ultoa( ulong value, char *buffer, int radix ) noexcept;
 
 #endif // __BORLANDC__
 

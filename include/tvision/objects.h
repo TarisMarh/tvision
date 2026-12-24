@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   OBJECTS.H                                                             */
@@ -209,7 +210,7 @@ inline opstream& operator << ( opstream& os, TRect* r )
 #if defined( Uses_TCollection ) && !defined( __TCollection )
 #define __TCollection
 
-class TCollection : public virtual TNSCollection, public TStreamable
+class TV_EXPORT TCollection : public virtual TNSCollection, public TStreamable
 {
 
 public:
@@ -253,7 +254,7 @@ inline opstream& operator << ( opstream& os, TCollection* cl )
 #if defined( Uses_TSortedCollection ) && !defined( __TSortedCollection )
 #define __TSortedCollection
 
-class TSortedCollection : public TNSSortedCollection, public TCollection
+class TV_EXPORT TSortedCollection : public TNSSortedCollection, public TCollection
 {
 
 public:

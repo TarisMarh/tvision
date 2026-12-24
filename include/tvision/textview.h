@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   TEXTVIEW.H                                                            */
@@ -34,7 +35,7 @@
 class _FAR TRect;
 class _FAR TScrollBar;
 
-class TTextDevice : public TScroller, public streambuf
+class TV_EXPORT TTextDevice : public TScroller, public streambuf
 {
 
 public:
@@ -63,7 +64,7 @@ protected:
 class _FAR TRect;
 class _FAR TScrollBar;
 
-class TTerminal: public TTextDevice
+class TV_EXPORT TTerminal: public TTextDevice
 {
 
 public:
@@ -108,7 +109,7 @@ protected:
 #endif
 
 
-class otstream : public ostream
+class TV_EXPORT otstream : public ostream
 {
 
 public:

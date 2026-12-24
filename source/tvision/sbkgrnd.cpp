@@ -17,7 +17,7 @@
 #include <tvision/tv.h>
 __link( RView )
 
-TStreamableClass RBackground( TBackground::name,
+TV_EXPORT TStreamableClass RBackground( TBackground::name,
                               TBackground::build,
                               __DELTA(TBackground)
                             );

@@ -83,7 +83,7 @@ TStreamable *THelpTopic::build()
 }
 
 
-TStreamableClass RHelpTopic( THelpTopic::name,
+TV_EXPORT TStreamableClass RHelpTopic( THelpTopic::name,
                                   THelpTopic::build,
                                   __DELTA(THelpTopic)
                                 );
@@ -500,7 +500,7 @@ TStreamable *THelpIndex::build()
     return new THelpIndex( streamableInit );
 }
 
-TStreamableClass RHelpIndex( THelpIndex::name,
+TV_EXPORT TStreamableClass RHelpIndex( THelpIndex::name,
                              THelpIndex::build,
                              __DELTA(THelpIndex)
                            );

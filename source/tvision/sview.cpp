@@ -16,7 +16,7 @@
 #define Uses_TStreamableClass
 #include <tvision/tv.h>
 
-TStreamableClass RView( TView::name,
+TV_EXPORT TStreamableClass RView( TView::name,
                         TView::build,
                         __DELTA(TView)
                       );

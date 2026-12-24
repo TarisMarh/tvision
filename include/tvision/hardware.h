@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   HARDWARE.H                                                            */
@@ -41,7 +42,7 @@
 struct TEvent;
 struct MouseEventType;
 
-class THardwareInfo
+class TV_EXPORT THardwareInfo
 {
 
 public:

@@ -17,7 +17,7 @@
 #include <tvision/tv.h>
 __link( RStaticText )
 
-TStreamableClass RLabel( TLabel::name,
+TV_EXPORT TStreamableClass RLabel( TLabel::name,
                          TLabel::build,
                          __DELTA(TLabel)
                        );

@@ -18,7 +18,7 @@
 __link( RView )
 __link( RStaticText )
 
-TStreamableClass RParamText( TParamText::name,
+TV_EXPORT TStreamableClass RParamText( TParamText::name,
                               TParamText::build,
                               __DELTA(TParamText)
                             );

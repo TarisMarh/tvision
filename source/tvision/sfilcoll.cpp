@@ -15,7 +15,7 @@
 #define Uses_TStreamableClass
 #include <tvision/tv.h>
 
-TStreamableClass RFileCollection( TFileCollection::name,
+TV_EXPORT TStreamableClass RFileCollection( TFileCollection::name,
                                   TFileCollection::build,
                                   __DELTA(TFileCollection)
                                 );

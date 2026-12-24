@@ -32,7 +32,7 @@ if (TV_BUILD_EXAMPLES)
     function(tv_app_add_generic app)
         file(GLOB_RECURSE app-src "${CMAKE_CURRENT_LIST_DIR}/*.cpp")
         add_executable(${app} ${app-src})
-        target_link_libraries(${app} PUBLIC ${PROJECT_NAME})
+        tv_link_tvision(${app})
         tv_app_common(${app})
     endfunction()
 
@@ -40,7 +40,7 @@ if (TV_BUILD_EXAMPLES)
     list(APPEND TVINSTALLAPPS tvedit tvdemo tvhc)
 
     add_executable(hello "${PROJECT_SOURCE_DIR}/hello.cpp")
-    target_link_libraries(hello PUBLIC ${PROJECT_NAME})
+    tv_link_tvision(hello)
     tv_app_common(hello)
 
     foreach(app ${TVAPPS})

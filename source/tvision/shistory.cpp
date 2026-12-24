@@ -18,7 +18,7 @@
 __link( RView )
 __link( RInputLine )
 
-TStreamableClass RHistory( THistory::name,
+TV_EXPORT TStreamableClass RHistory( THistory::name,
                            THistory::build,
                            __DELTA(THistory)
                          );

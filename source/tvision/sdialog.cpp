@@ -18,7 +18,7 @@
 
 __link( RWindow )
 
-TStreamableClass RDialog( TDialog::name,
+TV_EXPORT TStreamableClass RDialog( TDialog::name,
                           TDialog::build,
                           __DELTA(TDialog)
                         );

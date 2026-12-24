@@ -18,7 +18,7 @@
 __link( RGroup )
 __link( RFrame )
 
-TStreamableClass RWindow( TWindow::name,
+TV_EXPORT TStreamableClass RWindow( TWindow::name,
                           TWindow::build,
                           __DELTA(TWindow)
                         );

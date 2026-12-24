@@ -17,7 +17,7 @@
 #include <tvision/tv.h>
 __link( RListBox )
 
-TStreamableClass RDirListBox( TDirListBox::name,
+TV_EXPORT TStreamableClass RDirListBox( TDirListBox::name,
                               TDirListBox::build,
                               __DELTA(TDirListBox)
                             );

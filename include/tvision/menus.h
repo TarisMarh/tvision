@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   MENUS.H                                                               */
@@ -26,18 +27,18 @@ class _FAR TMenuItem;
 class _FAR TStatusDef;
 class _FAR TStatusItem;
 
-TSubMenu& operator + ( TSubMenu& s, TMenuItem& i ) noexcept;
-TSubMenu& operator + ( TSubMenu& s1, TSubMenu& s2 ) noexcept;
-TMenuItem& operator + ( TMenuItem& i1, TMenuItem& i2 ) noexcept;
-TStatusDef& operator + ( TStatusDef& s1, TStatusItem& s2 ) noexcept;
-TStatusDef& operator + ( TStatusDef& s1, TStatusDef& s2 ) noexcept;
+TV_EXPORT TSubMenu& operator + ( TSubMenu& s, TMenuItem& i ) noexcept;
+TV_EXPORT TSubMenu& operator + ( TSubMenu& s1, TSubMenu& s2 ) noexcept;
+TV_EXPORT TMenuItem& operator + ( TMenuItem& i1, TMenuItem& i2 ) noexcept;
+TV_EXPORT TStatusDef& operator + ( TStatusDef& s1, TStatusItem& s2 ) noexcept;
+TV_EXPORT TStatusDef& operator + ( TStatusDef& s1, TStatusDef& s2 ) noexcept;
 
 #if defined( Uses_TMenuItem ) && !defined( __TMenuItem )
 #define __TMenuItem
 
 class _FAR TMenu;
 
-class TMenuItem
+class TV_EXPORT TMenuItem
 {
 
 public:
@@ -88,7 +89,7 @@ inline TMenuItem &newLine() noexcept
 #if defined( Uses_TSubMenu ) && !defined( __TSubMenu )
 #define __TSubMenu
 
-class TSubMenu : public TMenuItem
+class TV_EXPORT TSubMenu : public TMenuItem
 {
 
 public:
@@ -102,7 +103,7 @@ public:
 #if defined( Uses_TMenu ) && !defined( __TMenu )
 #define __TMenu
 
-class TMenu
+class TV_EXPORT TMenu
 {
 
 public:
@@ -141,7 +142,7 @@ class _FAR TMenu;
 struct _FAR TEvent;
 struct _FAR KeyDownEvent;
 
-class TMenuView : public TView
+class TV_EXPORT TMenuView : public TView
 {
 
 public:
@@ -251,7 +252,7 @@ inline TMenuView::TMenuView( const TRect& bounds ) noexcept :
 class _FAR TRect;
 class _FAR TMenu;
 
-class TMenuBar : public TMenuView
+class TV_EXPORT TMenuBar : public TMenuView
 {
 
 public:
@@ -311,7 +312,7 @@ class _FAR TMenu;
 class _FAR TMenuView;
 class _FAR TDrawBuffer;
 
-class TMenuBox : public TMenuView
+class TV_EXPORT TMenuBox : public TMenuView
 {
 
 public:
@@ -370,7 +371,7 @@ inline opstream& operator << ( opstream& os, TMenuBox* cl )
 /*        6 = Shortcut selection                                          */
 /* ---------------------------------------------------------------------- */
 
-class TMenuPopup : public TMenuBox
+class TV_EXPORT TMenuPopup : public TMenuBox
 {
 
 public:
@@ -400,7 +401,7 @@ public:
 #if defined( Uses_TStatusItem ) && !defined( __TStatusItem )
 #define __TStatusItem
 
-class TStatusItem
+class TV_EXPORT TStatusItem
 {
 
 public:
@@ -438,7 +439,7 @@ inline TStatusItem::~TStatusItem()
 #if defined( Uses_TStatusDef ) && !defined( __TStatusDef )
 #define __TStatusDef
 
-class TStatusDef
+class TV_EXPORT TStatusDef
 {
 
 public:
@@ -485,7 +486,7 @@ class _FAR TRect;
 struct _FAR TEvent;
 class _FAR TPoint;
 
-class TStatusLine : public TView
+class TV_EXPORT TStatusLine : public TView
 {
 
 public:

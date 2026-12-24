@@ -17,7 +17,7 @@
 #include <tvision/tv.h>
 __link( RView )
 
-TStreamableClass RInputLine( TInputLine::name,
+TV_EXPORT TStreamableClass RInputLine( TInputLine::name,
                              TInputLine::build,
                              __DELTA(TInputLine)
                            );

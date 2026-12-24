@@ -17,7 +17,7 @@
 #include <tvision/tv.h>
 __link( RView )
 
-TStreamableClass RMenuView( TMenuView::name,
+TV_EXPORT TStreamableClass RMenuView( TMenuView::name,
                             TMenuView::build,
                             __DELTA(TMenuView)
                           );

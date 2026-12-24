@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   APP.H                                                                 */
@@ -25,7 +26,7 @@
 
 class _FAR TRect;
 
-class TBackground : public TView
+class TV_EXPORT TBackground : public TView
 {
 
 public:
@@ -74,7 +75,7 @@ class _FAR TBackground;
 class _FAR TRect;
 struct _FAR TEvent;
 
-class TDeskInit
+class TV_EXPORT TDeskInit
 {
 
 public:
@@ -87,7 +88,7 @@ protected:
 
 };
 
-class TDeskTop : public TGroup, public virtual TDeskInit
+class TV_EXPORT TDeskTop : public TGroup, public virtual TDeskInit
 {
 
 public:
@@ -210,7 +211,7 @@ class _FAR TDeskTop;
 struct _FAR TEvent;
 class _FAR TView;
 
-class TProgInit
+class TV_EXPORT TProgInit
 {
 
 public:
@@ -255,7 +256,7 @@ class _FAR TDialog;
 class _FAR TWindow;
 class _FAR TTimerQueue;
 
-class TProgram : public TGroup, public virtual TProgInit
+class TV_EXPORT TProgram : public TGroup, public virtual TProgInit
 {
 
 public:
@@ -313,7 +314,7 @@ private:
 #if defined( Uses_TApplication ) && !defined( __TApplication )
 #define __TApplication
 
-class TAppInit
+class TV_EXPORT TAppInit
 {
 
 public:
@@ -322,7 +323,7 @@ public:
 
 };
 
-class TApplication : public virtual TAppInit, public TProgram
+class TV_EXPORT TApplication : public virtual TAppInit, public TProgram
 {
 
 protected:

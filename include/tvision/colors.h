@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   COLORS.H                                                              */
@@ -318,7 +319,7 @@ public:
 /*                                                                         */
 /*-------------------------------------------------------------------------*/
 
-class TColorConversion
+class TV_EXPORT TColorConversion
 {
 public:
 

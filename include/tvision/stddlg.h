@@ -26,6 +26,8 @@
 #if !defined( __FILE_CMDS )
 #define __FILE_CMDS
 
+#include <tvision/tvexport.h>
+
 const int
 
 //  Commands
@@ -68,7 +70,7 @@ struct TSearchRec
 class _FAR TRect;
 struct _FAR TEvent;
 
-class TFileInputLine : public TInputLine
+class TV_EXPORT TFileInputLine : public TInputLine
 {
 
 public:
@@ -110,7 +112,7 @@ inline opstream& operator << ( opstream& os, TFileInputLine* cl )
 
 struct _FAR TSearchRec;
 
-class TFileCollection: public TSortedCollection
+class TV_EXPORT TFileCollection: public TSortedCollection
 {
 
 public:
@@ -191,7 +193,7 @@ class _FAR TRect;
 class _FAR TScrollBar;
 struct _FAR TEvent;
 
-class TSortedListBox: public TListBox
+class TV_EXPORT TSortedListBox: public TListBox
 {
 
 public:
@@ -255,7 +257,7 @@ class _FAR TRect;
 class _FAR TScrollBar;
 struct _FAR TEvent;
 
-class TFileList : public TSortedListBox
+class TV_EXPORT TFileList : public TSortedListBox
 {
 
 public:
@@ -333,7 +335,7 @@ inline TFileCollection *TFileList::list()
 class _FAR TRect;
 struct _FAR TEvent;
 
-class TFileInfoPane : public TView
+class TV_EXPORT TFileInfoPane : public TView
 {
 
 public:
@@ -401,7 +403,7 @@ struct _FAR TEvent;
 class _FAR TFileInputLine;
 class _FAR TFileList;
 
-class TFileDialog : public TDialog
+class TV_EXPORT TFileDialog : public TDialog
 {
 
 public:
@@ -472,7 +474,7 @@ inline opstream& operator << ( opstream& os, TFileDialog* cl )
 #if defined( Uses_TDirEntry ) && !defined( __TDirEntry )
 #define __TDirEntry
 
-class TDirEntry
+class TV_EXPORT TDirEntry
 {
 
 public:
@@ -507,7 +509,7 @@ inline TDirEntry::~TDirEntry()
 
 class _FAR TDirEntry;
 
-class TDirCollection : public TCollection
+class TV_EXPORT TDirCollection : public TCollection
 {
 
 public:
@@ -590,7 +592,7 @@ class _FAR TScrollBar;
 struct _FAR TEvent;
 class _FAR TDirCollection;
 
-class TDirListBox : public TListBox
+class TV_EXPORT TDirListBox : public TListBox
 {
 
 public:
@@ -665,7 +667,7 @@ class _FAR TInputLine;
 class _FAR TDirListBox;
 class _FAR TButton;
 
-class TChDirDialog : public TDialog
+class TV_EXPORT TChDirDialog : public TDialog
 {
 
 public:

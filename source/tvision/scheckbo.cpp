@@ -18,7 +18,7 @@
 
 __link( RCluster )
 
-TStreamableClass RCheckBoxes( TCheckBoxes::name,
+TV_EXPORT TStreamableClass RCheckBoxes( TCheckBoxes::name,
                               TCheckBoxes::build,
                               __DELTA(TCheckBoxes)
                             );

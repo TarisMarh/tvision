@@ -16,6 +16,8 @@
 #if !defined( __TTYPES_H )
 #define __TTYPES_H
 
+#include <tvision/tvexport.h>
+
 #if !defined(_NEAR)
 #define _NEAR near
 #endif
@@ -72,35 +74,35 @@ class _FAR opstream;
 class _FAR TStreamable;
 class _FAR TStreamableTypes;
 
-ipstream& _Cdecl operator >> ( ipstream&, char& );
-ipstream& _Cdecl operator >> ( ipstream&, signed char& );
-ipstream& _Cdecl operator >> ( ipstream&, unsigned char& );
-ipstream& _Cdecl operator >> ( ipstream&, signed short& );
-ipstream& _Cdecl operator >> ( ipstream&, unsigned short& );
-ipstream& _Cdecl operator >> ( ipstream&, signed int& );
-ipstream& _Cdecl operator >> ( ipstream&, unsigned int& );
-ipstream& _Cdecl operator >> ( ipstream&, signed long& );
-ipstream& _Cdecl operator >> ( ipstream&, unsigned long& );
-ipstream& _Cdecl operator >> ( ipstream&, float& );
-ipstream& _Cdecl operator >> ( ipstream&, double& );
-ipstream& _Cdecl operator >> ( ipstream&, long double& );
-ipstream& _Cdecl operator >> ( ipstream&, TStreamable& );
-ipstream& _Cdecl operator >> ( ipstream&, void _FAR *& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, char& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, signed char& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, unsigned char& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, signed short& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, unsigned short& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, signed int& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, unsigned int& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, signed long& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, unsigned long& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, float& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, double& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, long double& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, TStreamable& );
+TV_EXPORT ipstream& _Cdecl operator >> ( ipstream&, void _FAR *& );
 
-opstream& _Cdecl operator << ( opstream&, char );
-opstream& _Cdecl operator << ( opstream&, signed char );
-opstream& _Cdecl operator << ( opstream&, unsigned char );
-opstream& _Cdecl operator << ( opstream&, signed short );
-opstream& _Cdecl operator << ( opstream&, unsigned short );
-opstream& _Cdecl operator << ( opstream&, signed int );
-opstream& _Cdecl operator << ( opstream&, unsigned int );
-opstream& _Cdecl operator << ( opstream&, signed long );
-opstream& _Cdecl operator << ( opstream&, unsigned long );
-opstream& _Cdecl operator << ( opstream&, float );
-opstream& _Cdecl operator << ( opstream&, double );
-opstream& _Cdecl operator << ( opstream&, long double );
-opstream& _Cdecl operator << ( opstream&, TStreamable& );
-opstream& _Cdecl operator << ( opstream&, TStreamable _FAR * );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, char );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, signed char );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, unsigned char );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, signed short );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, unsigned short );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, signed int );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, unsigned int );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, signed long );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, unsigned long );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, float );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, double );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, long double );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, TStreamable& );
+TV_EXPORT opstream& _Cdecl operator << ( opstream&, TStreamable _FAR * );
 
 typedef void _FAR *TTimerId;
 
@@ -110,7 +112,7 @@ typedef void (*ccAppFunc)( void *, void * );
 
 const int ccNotFound = -1;
 
-extern const uchar specialChars[];
+extern TV_EXPORT const uchar specialChars[];
 
 #if !defined ( __FLAT__ )
 #define _genInt(i) __int__(i)

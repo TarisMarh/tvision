@@ -17,7 +17,7 @@
 #include <tvision/tv.h>
 __link( RView )
 
-TStreamableClass RStatusLine( TStatusLine::name,
+TV_EXPORT TStreamableClass RStatusLine( TStatusLine::name,
                               TStatusLine::build,
                               __DELTA(TStatusLine)
                             );

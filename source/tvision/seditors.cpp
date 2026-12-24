@@ -29,27 +29,27 @@ __link( RView )
 __link( RWindow )
 __link( RScrollBar )
 
-TStreamableClass RIndicator( TIndicator::name,
+TV_EXPORT TStreamableClass RIndicator( TIndicator::name,
                              TIndicator::build,
                              __DELTA(TIndicator)
                            );
 
-TStreamableClass REditor( TEditor::name,
+TV_EXPORT TStreamableClass REditor( TEditor::name,
                           TEditor::build,
                           __DELTA(TEditor)
                         );
 
-TStreamableClass RMemo( TMemo::name,
+TV_EXPORT TStreamableClass RMemo( TMemo::name,
                         TMemo::build,
                         __DELTA(TMemo)
                       );
 
-TStreamableClass RFileEditor( TFileEditor::name,
+TV_EXPORT TStreamableClass RFileEditor( TFileEditor::name,
                               TFileEditor::build,
                               __DELTA(TFileEditor)
                             );
 
-TStreamableClass REditWindow( TEditWindow::name,
+TV_EXPORT TStreamableClass REditWindow( TEditWindow::name,
                               TEditWindow::build,
                               __DELTA(TEditWindow)
                             );

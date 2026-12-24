@@ -15,6 +15,8 @@
 # * TV_BUILD_AVSCOLOR (default OFF) to build an AviSynth plugin for testing the
 #   terminal color quantization (Unix only).
 # * TV_BUILD_TESTS (default OFF) to build and run tests.
+# * TV_BUILD_SHARED (default ON) to also build Turbo Vision as a shared library.
+#   Example applications and tests link against the shared library when it is built.
 
 cmake_minimum_required (VERSION 3.5...3.30)
 if (CMAKE_VERSION VERSION_GREATER_EQUAL "3.13.0")
@@ -77,6 +79,46 @@ function(tv_set_output_dir target)
         LIBRARY_OUTPUT_DIRECTORY ${TV_BINARY_DIR}
         RUNTIME_OUTPUT_DIRECTORY ${TV_BINARY_DIR}
     )
+endfunction()
+
+function(tv_set_exe_rpath target)
+    # Allow build-tree executables to find libtvision next to themselves,
+    # and installed executables to find it in the install libdir.
+    if (WIN32)
+        return()
+    endif()
+    if (APPLE)
+        set(_tv_build_rpath "@loader_path")
+        set(_tv_install_origin "@loader_path")
+    else()
+        set(_tv_build_rpath "$ORIGIN")
+        set(_tv_install_origin "$ORIGIN")
+    endif()
+    file(RELATIVE_PATH _tv_lib_relpath
+        "${CMAKE_INSTALL_FULL_BINDIR}"
+        "${CMAKE_INSTALL_FULL_LIBDIR}"
+    )
+    if (CMAKE_VERSION VERSION_GREATER_EQUAL "3.8.0")
+        set_target_properties(${target} PROPERTIES
+            BUILD_RPATH "${_tv_build_rpath}"
+            INSTALL_RPATH "${_tv_install_origin}/${_tv_lib_relpath}"
+        )
+    else()
+        set_target_properties(${target} PROPERTIES
+            INSTALL_RPATH "${_tv_install_origin}/${_tv_lib_relpath}"
+            BUILD_WITH_INSTALL_RPATH FALSE
+        )
+        if (APPLE)
+            target_link_libraries(${target} PRIVATE "-Wl,-rpath,@loader_path")
+        else()
+            target_link_libraries(${target} PRIVATE "-Wl,-rpath,\$ORIGIN")
+        endif()
+    endif()
+endfunction()
+
+function(tv_link_tvision target)
+    target_link_libraries(${target} PUBLIC ${TV_RUNTIME_LIBRARY})
+    tv_set_exe_rpath(${target})
 endfunction()
 
 function(tv_add_private_includes target)
@@ -151,10 +193,13 @@ option(TV_OPTIMIZE_BUILD "Use CMake's Precompiled Headers" ON)
 
 option(TV_BUILD_AVSCOLOR "Build AviSynth TermColor plugin" OFF)
 
+option(TV_BUILD_SHARED "Build Turbo Vision as a shared library" ON)
+
 include(GNUInstallDirs)
 
 tv_message_mp(STATUS "Install path: ${CMAKE_INSTALL_PREFIX}")
 tv_message(STATUS "Build Examples: ${TV_BUILD_EXAMPLES}")
+tv_message(STATUS "Build Shared Library: ${TV_BUILD_SHARED}")
 if (MAY_BUILD_USING_GPM)
     tv_message(STATUS "Build w/GPM: ${TV_BUILD_USING_GPM}")
 endif()
@@ -167,6 +212,12 @@ option(TV_BUILD_TESTS "Build and run tests" OFF)
 # Library
 
 add_subdirectory(source)
+
+if (TV_BUILD_SHARED)
+    set(TV_RUNTIME_LIBRARY tvision_shared)
+else()
+    set(TV_RUNTIME_LIBRARY ${PROJECT_NAME})
+endif()
 
 # Examples
 

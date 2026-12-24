@@ -24,6 +24,8 @@
 #if !defined( __EVENT_CODES )
 #define __EVENT_CODES
 
+#include <tvision/tvexport.h>
+
 /* Event codes */
 
 const int evMouseDown = 0x0001;
@@ -75,7 +77,7 @@ struct MouseEventType
     uchar wheel;
 };
 
-class THWMouse
+class TV_EXPORT THWMouse
 {
 
 protected:
@@ -120,7 +122,7 @@ inline void THWMouse::inhibit() noexcept
     noMouse = True;
 }
 
-class TMouse : public THWMouse
+class TV_EXPORT TMouse : public THWMouse
 {
 
 public:
@@ -257,7 +259,7 @@ struct TEvent
 #if defined( Uses_TEventQueue ) && !defined( __TEventQueue )
 #define __TEventQueue
 
-class TEventQueue
+class TV_EXPORT TEventQueue
 {
 public:
     TEventQueue() noexcept;
@@ -343,7 +345,7 @@ typedef uint64_t TTimePoint;
 
 struct _FAR TTimer;
 
-class TTimerQueue
+class TV_EXPORT TTimerQueue
 {
 public:
 
@@ -367,7 +369,7 @@ private:
 #if defined( Uses_TClipboard ) && !defined( __TClipboard )
 #define __TClipboard
 
-class TClipboard
+class TV_EXPORT TClipboard
 {
 public:
 
@@ -391,7 +393,7 @@ private:
 #define __TScreen
 
 
-class TDisplay
+class TV_EXPORT TDisplay
 {
 
 public:
@@ -440,7 +442,7 @@ private:
 
 };
 
-class TScreen : public TDisplay
+class TV_EXPORT TScreen : public TDisplay
 {
 
 public:
@@ -484,7 +486,7 @@ struct TPMRegs
     unsigned flags, es, ds, fs, gs, ip, cs, sp, ss;
 };
 
-class TSystemError
+class TV_EXPORT TSystemError
 {
 
 public:
@@ -534,7 +536,7 @@ private:
 };
 
 #if !defined( __FLAT__ )
-class Int11trap
+class TV_EXPORT Int11trap
 {
 
 public:

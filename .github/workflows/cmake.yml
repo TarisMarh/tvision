@@ -126,6 +126,8 @@ jobs:
         name: library-x86
         path: |
           Release/tvision.lib
+          Release/tvision_shared.dll
+          Release/tvision_shared.lib
           RelWithDebInfo/tvision-relwithdebinfo.lib
           RelWithDebInfo/tvision-relwithdebinfo.pdb
           Debug/tvision-debug.lib
@@ -168,6 +170,8 @@ jobs:
         name: library-x64
         path: |
           Release/tvision.lib
+          Release/tvision_shared.dll
+          Release/tvision_shared.lib
           RelWithDebInfo/tvision-relwithdebinfo.lib
           RelWithDebInfo/tvision-relwithdebinfo.pdb
           Debug/tvision-debug.lib
@@ -181,7 +185,7 @@ jobs:
 
     - name: Configure CMake
       shell: bash
-      run: cmake . -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE= -DCMAKE_CXX_FLAGS="-static" -DTV_LIBRARY_UNITY_BUILD=ON
+      run: cmake . -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE= -DCMAKE_CXX_FLAGS="-static" -DTV_LIBRARY_UNITY_BUILD=ON -DTV_BUILD_SHARED=OFF
 
     - name: Build
       shell: bash

@@ -17,7 +17,7 @@
 #include <tvision/tv.h>
 __link( RBackground )
 
-TStreamableClass RDeskTop( TDeskTop::name,
+TV_EXPORT TStreamableClass RDeskTop( TDeskTop::name,
                            TDeskTop::build,
                            __DELTA(TDeskTop)
                          );

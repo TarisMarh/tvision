@@ -17,7 +17,7 @@
 #include <tvision/tv.h>
 __link( RView )
 
-TStreamableClass RFileInfoPane( TFileInfoPane::name,
+TV_EXPORT TStreamableClass RFileInfoPane( TFileInfoPane::name,
                                 TFileInfoPane::build,
                                 __DELTA(TFileInfoPane)
                               );

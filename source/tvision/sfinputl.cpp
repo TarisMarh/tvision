@@ -27,7 +27,7 @@ TStreamable *TFileInputLine::build()
     return new TFileInputLine( streamableInit );
 }
 
-TStreamableClass RFileInputLine( TFileInputLine::name,
+TV_EXPORT TStreamableClass RFileInputLine( TFileInputLine::name,
                                  TFileInputLine::build,
                                 __DELTA(TFileInputLine)
                                );

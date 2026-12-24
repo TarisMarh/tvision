@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   TOBJSTRM.H                                                            */
@@ -43,7 +44,7 @@ typedef unsigned P_id_type;
 #if !defined( __fLink_def )
 #define __fLink_def
 
-struct fLink
+struct TV_EXPORT fLink
 {
     fLink _NEAR *f;
     class TStreamableClass _NEAR *t;
@@ -53,7 +54,7 @@ struct fLink
 #ifndef __COUNTER__
 
 #define __link( s )             \
-  extern TStreamableClass s;    \
+  extern TV_EXPORT TStreamableClass s;    \
   static fLink force ## s =     \
     { (fLink _NEAR *)&force ## s, (fLink::forceLink = &s, (TStreamableClass _NEAR *)&s) };
 
@@ -63,7 +64,7 @@ struct fLink
 // doesn't trigger a compilation error.
 
 #define __link_declare( s, n )  \
-  extern TStreamableClass s;    \
+  extern TV_EXPORT TStreamableClass s;    \
   static void * const force ## s ## n = ((void) force ## s ## n, fLink::forceLink = &s, nullptr);
 
 #define __link_expand( s, ... ) __link_declare( s, __VA_ARGS__ )
@@ -76,7 +77,7 @@ struct fLink
 #if defined( Uses_TStreamable ) && !defined( __TStreamable )
 #define __TStreamable
 
-class TStreamable
+class TV_EXPORT TStreamable
 {
 
     friend class pstream;
@@ -118,7 +119,7 @@ typedef TStreamable *(*BUILDER)();
 // This is now computed at runtime by ipstream.
 #define __DELTA( d ) 0
 
-class TStreamableClass
+class TV_EXPORT TStreamableClass
 {
 
     friend TStreamableTypes;
@@ -151,7 +152,7 @@ private:
 #if defined( Uses_TStreamableTypes ) && !defined( __TStreamableTypes )
 #define __TStreamableTypes
 
-class TStreamableTypes : private TNSSortedCollection
+class TV_EXPORT TStreamableTypes : private TNSSortedCollection
 {
 
 public:
@@ -186,7 +187,7 @@ private:
 #if defined( Uses_TPWrittenObjects ) && !defined( __TPWrittenObjects )
 #define __TPWrittenObjects
 
-class TPWrittenObjects : public TNSSortedCollection
+class TV_EXPORT TPWrittenObjects : public TNSSortedCollection
 {
 
     friend opstream;
@@ -218,7 +219,7 @@ private:
 /*                                                                         */
 /* ------------------------------------------------------------------------*/
 
-class TPWObj
+class TV_EXPORT TPWObj
 {
 
     friend TPWrittenObjects;
@@ -249,7 +250,7 @@ private:
 #if defined( Uses_TPReadObjects ) && !defined( __TPReadObjects )
 #define __TPReadObjects
 
-class TPReadObjects : public TNSCollection
+class TV_EXPORT TPReadObjects : public TNSCollection
 {
 
     friend ipstream;
@@ -292,7 +293,7 @@ private:
 
 class _FAR TStreamableTypes;
 
-class pstream
+class TV_EXPORT pstream
 {
 
     friend TStreamableTypes;
@@ -361,7 +362,7 @@ protected:
 
 class _FAR TStreamableClass;
 
-class ipstream : virtual public pstream
+class TV_EXPORT ipstream : virtual public pstream
 {
 
 public:
@@ -423,7 +424,7 @@ private:
 
 class _FAR TStreamableClass;
 
-class opstream : virtual public pstream
+class TV_EXPORT opstream : virtual public pstream
 {
 
 public:
@@ -482,7 +483,7 @@ private:
 #pragma option -po-
 #endif
 
-class iopstream : public ipstream, public opstream
+class TV_EXPORT iopstream : public ipstream, public opstream
 {
 
 public:
@@ -520,7 +521,7 @@ protected:
 #pragma option -po-
 #endif
 
-class fpbase : virtual public pstream
+class TV_EXPORT fpbase : virtual public pstream
 {
 
 public:
@@ -559,7 +560,7 @@ private:
 #pragma option -po-
 #endif
 
-class ifpstream : public fpbase, public ipstream
+class TV_EXPORT ifpstream : public fpbase, public ipstream
 {
 
 public:
@@ -598,7 +599,7 @@ public:
 #endif
 
 
-class ofpstream : public fpbase, public opstream
+class TV_EXPORT ofpstream : public fpbase, public opstream
 {
 
 public:
@@ -637,7 +638,7 @@ public:
 #pragma option -po-
 #endif
 
-class fpstream : public fpbase, public iopstream
+class TV_EXPORT fpstream : public fpbase, public iopstream
 {
 
 public:

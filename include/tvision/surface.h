@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   SURFACE.H                                                             */
@@ -12,7 +13,7 @@
 // A TDrawSurface holds a two-dimensional buffer of TScreenCells
 // that can be freely written to.
 
-class TDrawSurface
+class TV_EXPORT TDrawSurface
 {
 
     size_t dataLength;
@@ -70,7 +71,7 @@ inline const TScreenCell _FAR &TDrawSurface::at(int y, int x) const
 
 // The "empty area" color maps to TWindow's and TDialog's "frame passive" color.
 
-class TSurfaceView : public TView
+class TV_EXPORT TSurfaceView : public TView
 {
 
 public:

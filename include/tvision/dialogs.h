@@ -25,6 +25,8 @@
 #if !defined( __BUTTON_TYPE )
 #define __BUTTON_TYPE
 
+#include <tvision/tvexport.h>
+
 const int
     bfNormal    = 0x00,
     bfDefault   = 0x01,
@@ -100,7 +102,7 @@ class _FAR TRect;
 struct _FAR TEvent;
 class _FAR TValidator;
 
-class TDialog : public TWindow
+class TV_EXPORT TDialog : public TWindow
 {
 
 public:
@@ -161,7 +163,7 @@ class _FAR TRect;
 struct _FAR TEvent;
 class _FAR TValidator;
 
-class TInputLine : public TView
+class TV_EXPORT TInputLine : public TView
 {
 
 public:
@@ -266,7 +268,7 @@ class _FAR TRect;
 struct _FAR TEvent;
 class _FAR TDrawBuffer;
 
-class TButton : public TView
+class TV_EXPORT TButton : public TView
 {
 
 public:
@@ -338,7 +340,7 @@ inline opstream& operator << ( opstream& os, TButton* cl )
 #if defined( Uses_TSItem ) && !defined( __TSItem )
 #define __TSItem
 
-class TSItem
+class TV_EXPORT TSItem
 {
 
 public:
@@ -373,7 +375,7 @@ struct _FAR TEvent;
 class _FAR TPoint;
 class _FAR TStringCollection;
 
-class TCluster : public TView
+class TV_EXPORT TCluster : public TView
 {
 
 public:
@@ -459,7 +461,7 @@ inline opstream& operator << ( opstream& os, TCluster* cl )
 class _FAR TRect;
 class _FAR TSItem;
 
-class TRadioButtons : public TCluster
+class TV_EXPORT TRadioButtons : public TCluster
 {
 
 public:
@@ -524,7 +526,7 @@ inline TRadioButtons::TRadioButtons( const TRect& bounds, TSItem *aStrings ) noe
 class _FAR TRect;
 class _FAR TSItem;
 
-class TCheckBoxes : public TCluster
+class TV_EXPORT TCheckBoxes : public TCluster
 {
 
 public:
@@ -594,7 +596,7 @@ const unsigned short cfOneBit       = 0x0101,
 class _FAR TRect;
 class _FAR TSItem;
 
-class TMultiCheckBoxes : public TCluster
+class TV_EXPORT TMultiCheckBoxes : public TCluster
 {
 public:
     TMultiCheckBoxes(TRect&, TSItem*, uchar, ushort, const char*) noexcept;
@@ -662,7 +664,7 @@ struct TListBoxRec
     ushort selection;
 };
 
-class TListBox : public TListViewer
+class TV_EXPORT TListBox : public TListViewer
 {
 
 public:
@@ -728,7 +730,7 @@ inline TCollection *TListBox::list()
 
 class _FAR TRect;
 
-class TStaticText : public TView
+class TV_EXPORT TStaticText : public TView
 {
 
 public:
@@ -787,7 +789,7 @@ inline opstream& operator << ( opstream& os, TStaticText* cl )
 
 class _FAR TRect;
 
-class TParamText : public TStaticText
+class TV_EXPORT TParamText : public TStaticText
 {
 
 public:
@@ -850,7 +852,7 @@ class _FAR TRect;
 struct _FAR TEvent;
 class _FAR TView;
 
-class TLabel : public TStaticText
+class TV_EXPORT TLabel : public TStaticText
 {
 
 public:
@@ -916,7 +918,7 @@ inline opstream& operator << ( opstream& os, TLabel* cl )
 class _FAR TRect;
 class _FAR TScrollBar;
 
-class THistoryViewer : public TListViewer
+class TV_EXPORT THistoryViewer : public TListViewer
 {
 
 public:
@@ -948,7 +950,7 @@ class _FAR TRect;
 class _FAR TWindow;
 class _FAR TInputLine;
 
-class THistInit
+class TV_EXPORT THistInit
 {
 
 public:
@@ -974,7 +976,7 @@ protected:
 /*        7 = HistoryViewer selected text                                 */
 /* ---------------------------------------------------------------------- */
 
-class THistoryWindow : public TWindow, public virtual THistInit
+class TV_EXPORT THistoryWindow : public TWindow, public virtual THistInit
 {
 
 public:
@@ -1009,7 +1011,7 @@ class _FAR TInputLine;
 struct _FAR TEvent;
 class _FAR THistoryWindow;
 
-class THistory : public TView
+class TV_EXPORT THistory : public TView
 {
 
 public:

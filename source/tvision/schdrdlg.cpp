@@ -23,7 +23,7 @@ __link( RHistory )
 __link( RLabel )
 __link( RScrollBar )
 
-TStreamableClass RChDirDialog( TChDirDialog::name,
+TV_EXPORT TStreamableClass RChDirDialog( TChDirDialog::name,
                                TChDirDialog::build,
                                __DELTA(TChDirDialog)
                              );

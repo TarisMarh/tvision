@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   TKEYS.H                                                               */
@@ -174,7 +175,7 @@ const ushort
 //     assert(TKey(kbCtrlTab, kbShift) == TKey(kbTab, kbShift | kbCtrlShift));
 //     assert(TKey(kbAltDel, kbCtrlShift) == TKey(kbCtrlDel, kbAltShift));
 
-class TKey
+class TV_EXPORT TKey
 {
 public:
 

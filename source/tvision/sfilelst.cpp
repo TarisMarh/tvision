@@ -18,7 +18,7 @@
 __link( RSortedListBox )            // In case the object below is moved
                                     //   to another file.
 
-TStreamableClass RFileList( TFileList::name,
+TV_EXPORT TStreamableClass RFileList( TFileList::name,
                             TFileList::build,
                             __DELTA(TFileList)
                           );
@@ -26,7 +26,7 @@ TStreamableClass RFileList( TFileList::name,
 /* TSortedListBox registration. */
 __link( RListBox )
 
-TStreamableClass RSortedListBox( TSortedListBox::name,
+TV_EXPORT TStreamableClass RSortedListBox( TSortedListBox::name,
                                  TSortedListBox::build,
                                  __DELTA( TSortedListBox )
                                );

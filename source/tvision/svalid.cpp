@@ -22,32 +22,32 @@
 
 #include <tvision/tv.h>
 
-TStreamableClass RValidator( TValidator::name,
+TV_EXPORT TStreamableClass RValidator( TValidator::name,
                          TValidator::build,
                          __DELTA(TValidator)
                        );
 
-TStreamableClass RFilterValidator( TFilterValidator::name,
+TV_EXPORT TStreamableClass RFilterValidator( TFilterValidator::name,
                          TFilterValidator::build,
                          __DELTA(TFilterValidator)
                        );
 
-TStreamableClass RRangeValidator( TRangeValidator::name,
+TV_EXPORT TStreamableClass RRangeValidator( TRangeValidator::name,
                          TRangeValidator::build,
                          __DELTA(TRangeValidator)
                        );
 
-TStreamableClass RPXPictureValidator( TPXPictureValidator::name,
+TV_EXPORT TStreamableClass RPXPictureValidator( TPXPictureValidator::name,
                          TPXPictureValidator::build,
                          __DELTA(TPXPictureValidator)
                        );
 
-TStreamableClass RLookupValidator( TLookupValidator::name,
+TV_EXPORT TStreamableClass RLookupValidator( TLookupValidator::name,
                          TLookupValidator::build,
                          __DELTA(TLookupValidator)
                        );
 
-TStreamableClass RStringLookupValidator( TStringLookupValidator::name,
+TV_EXPORT TStreamableClass RStringLookupValidator( TStringLookupValidator::name,
                          TStringLookupValidator::build,
                          __DELTA(TStringLookupValidator)
                        );

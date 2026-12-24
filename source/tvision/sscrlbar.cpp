@@ -17,7 +17,7 @@
 #include <tvision/tv.h>
 __link( RView )
 
-TStreamableClass RScrollBar( TScrollBar::name,
+TV_EXPORT TStreamableClass RScrollBar( TScrollBar::name,
                               TScrollBar::build,
                               __DELTA(TScrollBar)
                            );

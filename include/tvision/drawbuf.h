@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   DRAWBUF.H                                                             */
@@ -24,7 +25,7 @@
 #if defined( Uses_TDrawBuffer ) && !defined( __TDrawBuffer )
 #define __TDrawBuffer
 
-class TDrawBuffer
+class TV_EXPORT TDrawBuffer
 {
 
     friend class TSystemError;

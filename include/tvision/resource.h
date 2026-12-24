@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   RESOURCE.H                                                            */
@@ -24,7 +25,7 @@
 #if defined( Uses_TStringCollection ) && !defined( __TStringCollection )
 #define __TStringCollection
 
-class TStringCollection : public TSortedCollection
+class TV_EXPORT TStringCollection : public TSortedCollection
 {
 
 public:
@@ -80,7 +81,7 @@ struct TResourceItem
 #if defined( Uses_TResourceCollection ) && !defined( __TResourceCollection )
 #define __TResourceCollection
 
-class TResourceCollection: public TStringCollection
+class TV_EXPORT TResourceCollection: public TStringCollection
 {
 
 public:
@@ -124,7 +125,7 @@ inline opstream& operator << ( opstream& os, TResourceCollection* cl )
 class _FAR TResourceCollection;
 class _FAR fpstream;
 
-class TResourceFile: public TObject
+class TV_EXPORT TResourceFile: public TObject
 {
 
 public:
@@ -153,7 +154,7 @@ protected:
 #if defined( Uses_TStrIndexRec ) && !defined( __TStrIndexRec )
 #define __TStrIndexRec
 
-class TStrIndexRec
+class TV_EXPORT TStrIndexRec
 {
 
 public:
@@ -173,7 +174,7 @@ public:
 
 class _FAR TStrIndexRec;
 
-class TStringList : public TObject, public TStreamable
+class TV_EXPORT TStringList : public TObject, public TStreamable
 {
 
 public:
@@ -221,7 +222,7 @@ inline opstream& operator << ( opstream& os, TStringList* cl )
 #if defined( Uses_TStrListMaker ) && !defined( __TStrListMaker )
 #define __TStrListMaker
 
-class TStrListMaker : public TObject, public TStreamable
+class TV_EXPORT TStrListMaker : public TObject, public TStreamable
 {
 
 public:

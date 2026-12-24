@@ -17,7 +17,7 @@
 #include <tvision/tv.h>
 __link( RView )
 
-TStreamableClass RButton( TButton::name,
+TV_EXPORT TStreamableClass RButton( TButton::name,
                           TButton::build,
                           __DELTA(TButton)
                         );

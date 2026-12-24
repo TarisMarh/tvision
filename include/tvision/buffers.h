@@ -1,3 +1,4 @@
+#include <tvision/tvexport.h>
 /* ------------------------------------------------------------------------*/
 /*                                                                         */
 /*   BUFFERS.H                                                             */
@@ -26,7 +27,7 @@
 
 const int DEFAULT_SAFETY_POOL_SIZE = 4096;
 
-class TBufListEntry
+class TV_EXPORT TBufListEntry
 {
 
 private:
@@ -55,7 +56,7 @@ private:
 
 };
 
-class TVMemMgr
+class TV_EXPORT TVMemMgr
 {
 
 public:

@@ -84,7 +84,7 @@ If you just want to test the demo applications:
 
 ### Unix/Linux
 
-Turbo Vision can be built as an static library with CMake and GCC/Clang.
+Turbo Vision can be built as a static library and, by default, also as a shared library with CMake and GCC/Clang.
 
 ```sh
 cmake . -B ./build -DCMAKE_BUILD_TYPE=Release && # Could also be 'Debug', 'MinSizeRel' or 'RelWithDebInfo'.
@@ -101,12 +101,13 @@ cmake --build .
 
 The above produces the following files:
 
-* `libtvision.a`, which is the Turbo Vision library.
+* `libtvision.a`, the static Turbo Vision library.
+* `libtvision.so`, the shared Turbo Vision library (unless `-DTV_BUILD_SHARED=OFF` is passed to CMake).
 * The demo applications `hello`, `tvdemo`, `tvedit`, `tvdir`, which were bundled with the original Turbo Vision (although some of them have a few improvements).
 * The demo applications `mmenu` and `palette` from Borland's Technical Support.
 * `tvhc`, the Turbo Vision Help Compiler.
 
-The library and executables can be found in `./build`.
+The libraries and executables can be found in `./build`. Example applications are linked against `libtvision.so` when the shared library is built.
 
 The build requirements are:
 
@@ -123,10 +124,16 @@ The runtime requirements are:
 * `xsel` or `xclip` for clipboard support in X11 environments.
 * `wl-clipboard` for clipboard support in Wayland environments.
 
-The minimal command line required to build a Turbo Vision application (e.g. `hello.cpp` with GCC) from this project's root is:
+The minimal command line required to build a Turbo Vision application (e.g. `hello.cpp` with GCC) from this project's root against the static library is:
 
 ```sh
 g++ -std=c++14 -o hello hello.cpp ./build/libtvision.a -Iinclude -lncursesw -lgpm
+```
+
+To link against the shared library instead:
+
+```sh
+g++ -std=c++14 -o hello hello.cpp -Iinclude -L./build -ltvision -Wl,-rpath,./build
 ```
 
 You may also need:
@@ -152,7 +159,9 @@ cmake . -B ./build && # Add '-A x64' (64-bit) or '-A Win32' (32-bit) to override
 cmake --build ./build --config Release # Could also be 'Debug', 'MinSizeRel' or 'RelWithDebInfo'.
 ```
 
-In the example above, `tvision.lib` and the example applications will be placed at `./build/Release`.
+In the example above, `tvision.lib`, `tvision_shared.dll` and the example applications will be placed at `./build/Release`. Example applications link against the DLL. Define `TVISION_SHARED` when compiling an application that uses the DLL without CMake.
+
+When an application is linked against the DLL, Turbo Vision's `operator new`/`operator delete` replacements do not intercept allocations made by the executable itself.
 
 If you wish to link Turbo Vision statically against Microsoft's run-time library (`/MT` instead of `/MD`), enable the `TV_USE_STATIC_RTL` option (`-DTV_USE_STATIC_RTL=ON` when calling `cmake`).
 
@@ -180,9 +189,9 @@ Once your MinGW environment is properly set up, build is done in a similar way t
 cmake . -B ./build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release &&
 cmake --build ./build
 ```
-In the example above, `libtvision.a` and all examples are in `./build` if `TV_BUILD_EXAMPLES` option is `ON` (the default).
+In the example above, `libtvision.a`, `tvision_shared.dll` and all examples are in `./build` if `TV_BUILD_EXAMPLES` option is `ON` (the default). Pass `-DTV_BUILD_SHARED=OFF` to skip the DLL, which is required if you compile with `-static`.
 
-If you wish to link an application against Turbo Vision, simply add `-L./build/lib -ltvision` to your linker and `-I./include` to your compiler
+If you wish to link an application against Turbo Vision, simply add `-L./build -ltvision` to your linker and `-I./include` to your compiler. For the DLL, also define `TVISION_SHARED` and keep `tvision_shared.dll` next to the executable.
 
 Turbo Vision applications can run on Windows XP or newer, if your compiler supports it.
 
@@ -268,7 +277,8 @@ If you choose the CMake build system for your application, there are two main wa
     Then, in your application's `CMakeLists.txt`, you may import it like this:
     ```cmake
     find_package(tvision CONFIG)
-    target_link_libraries(my_application tvision::tvision)
+    target_link_libraries(my_application tvision::tvision) # static
+    # target_link_libraries(my_application tvision::tvision_shared) # shared / DLL
     ```
 
 * Have Turbo Vision in a submodule in your repository and import it with `add_subdirectory`:

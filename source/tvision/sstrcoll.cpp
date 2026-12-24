@@ -15,7 +15,7 @@
 #define Uses_TStreamableClass
 #include <tvision/tv.h>
 
-TStreamableClass RStringCollection( TStringCollection::name,
+TV_EXPORT TStreamableClass RStringCollection( TStringCollection::name,
                                     TStringCollection::build,
                                     __DELTA(TStringCollection)
                                   );

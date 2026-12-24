@@ -17,7 +17,7 @@
 #include <tvision/tv.h>
 __link( RScroller )
 
-TStreamableClass ROutline( TOutline::name,
+TV_EXPORT TStreamableClass ROutline( TOutline::name,
                               TOutline::build,
                               __DELTA(TOutline)
                             );

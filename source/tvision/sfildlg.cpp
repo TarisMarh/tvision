@@ -24,7 +24,7 @@ __link( RScrollBar )
 __link( RButton )
 __link( RFileInfoPane )
 
-TStreamableClass RFileDialog( TFileDialog::name,
+TV_EXPORT TStreamableClass RFileDialog( TFileDialog::name,
                               TFileDialog::build,
                               __DELTA(TFileDialog)
                             );

@@ -36,6 +36,8 @@
 #if !defined( __EDIT_COMMAND_CODES )
 #define __EDIT_COMMAND_CODES
 
+#include <tvision/tvexport.h>
+
 const int
   ufUpdate = 0x01,
   ufLine   = 0x02,
@@ -110,7 +112,7 @@ const int
 #endif  // __EDIT_COMMAND_CODES
 
 typedef ushort (*TEditorDialog)( int, ... );
-ushort defEditorDialog( int dialog, ... );
+TV_EXPORT ushort defEditorDialog( int dialog, ... );
 
 /* ---------------------------------------------------------------------- */
 /*      class TIndicator                                                  */
@@ -125,7 +127,7 @@ ushort defEditorDialog( int dialog, ... );
 
 class _FAR TRect;
 
-class TIndicator : public TView
+class TV_EXPORT TIndicator : public TView
 {
 
 public:
@@ -190,7 +192,7 @@ class _FAR TIndicator;
 struct _FAR TEvent;
 class _FAR TMenuItem;
 
-class TEditor : public TView
+class TV_EXPORT TEditor : public TView
 {
 
 public:
@@ -362,7 +364,7 @@ struct TMemoData
     char buffer[1];
 };
 
-class TMemo : public TEditor
+class TV_EXPORT TMemo : public TEditor
 {
 
 public:
@@ -424,7 +426,7 @@ class _FAR TScrollBar;
 class _FAR TIndicator;
 struct _FAR TEvent;
 
-class TFileEditor : public TEditor
+class TV_EXPORT TFileEditor : public TEditor
 {
 
 public:
@@ -498,7 +500,7 @@ inline opstream& operator << ( opstream& os, TFileEditor* cl )
 
 class _FAR TFileEditor;
 
-class TEditWindow : public TWindow
+class TV_EXPORT TEditWindow : public TWindow
 {
 
 public:

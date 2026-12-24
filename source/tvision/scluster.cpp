@@ -18,7 +18,7 @@
 __link( RView )
 __link( RStringCollection )
 
-TStreamableClass RCluster( TCluster::name,
+TV_EXPORT TStreamableClass RCluster( TCluster::name,
                            TCluster::build,
                            __DELTA(TCluster)
                          );

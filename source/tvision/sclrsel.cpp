@@ -33,33 +33,33 @@ __link( RButton )
 __link( RListViewer )
 __link( RDialog )
 
-TStreamableClass RColorSelector( TColorSelector::name,
+TV_EXPORT TStreamableClass RColorSelector( TColorSelector::name,
                                  TColorSelector::build,
                                  __DELTA(TColorSelector)
                                );
 
-TStreamableClass RMonoSelector( TMonoSelector::name,
+TV_EXPORT TStreamableClass RMonoSelector( TMonoSelector::name,
                                 TMonoSelector::build,
                                 __DELTA(TMonoSelector)
                               );
 
-TStreamableClass RColorDisplay( TColorDisplay::name,
+TV_EXPORT TStreamableClass RColorDisplay( TColorDisplay::name,
                                 TColorDisplay::build,
                                 __DELTA(TColorDisplay)
                               );
 
-TStreamableClass RColorGroupList( TColorGroupList::name,
+TV_EXPORT TStreamableClass RColorGroupList( TColorGroupList::name,
                                   TColorGroupList::build,
                                   __DELTA(TColorGroupList)
                                 );
 
 
-TStreamableClass RColorItemList( TColorItemList::name,
+TV_EXPORT TStreamableClass RColorItemList( TColorItemList::name,
                                  TColorItemList::build,
                                  __DELTA(TColorItemList)
                                );
 
-TStreamableClass RColorDialog( TColorDialog::name,
+TV_EXPORT TStreamableClass RColorDialog( TColorDialog::name,
                                TColorDialog::build,
                                __DELTA(TColorDialog)
                              );

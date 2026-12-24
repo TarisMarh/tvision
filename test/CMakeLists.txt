@@ -9,6 +9,7 @@ if (TV_BUILD_TESTS)
 
     tv_add_private_includes(${PROJECT_NAME}-test)
     tv_set_warnings(${PROJECT_NAME}-test)
+    tv_set_output_dir(${PROJECT_NAME}-test)
 
     find_library(GTEST gtest REQUIRED)
     tv_message(STATUS "Found 'gtest': ${GTEST}")
@@ -22,10 +23,11 @@ if (TV_BUILD_TESTS)
     endif()
 
     target_link_libraries(${PROJECT_NAME}-test PRIVATE
-        ${PROJECT_NAME}
+        ${TV_RUNTIME_LIBRARY}
         ${GTEST}
         ${GTEST_MAIN}
     )
+    tv_set_exe_rpath(${PROJECT_NAME}-test)
     target_include_directories(${PROJECT_NAME}-test PRIVATE "${GTEST_INCLUDE}")
 
 

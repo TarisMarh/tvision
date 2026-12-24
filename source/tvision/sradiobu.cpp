@@ -18,7 +18,7 @@
 
 __link( RCluster )
 
-TStreamableClass RRadioButtons( TRadioButtons::name,
+TV_EXPORT TStreamableClass RRadioButtons( TRadioButtons::name,
                                 TRadioButtons::build,
                                 __DELTA(TRadioButtons)
                               );

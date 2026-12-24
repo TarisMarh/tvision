@@ -18,7 +18,7 @@
 __link( RView )
 __link( RScrollBar )
 
-TStreamableClass RScroller( TScroller::name,
+TV_EXPORT TStreamableClass RScroller( TScroller::name,
                              TScroller::build,
                              __DELTA(TScroller)
                           );

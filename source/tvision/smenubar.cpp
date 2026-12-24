@@ -16,7 +16,7 @@
 #define Uses_TStreamableClass
 #include <tvision/tv.h>
 
-TStreamableClass RMenuBar( TMenuBar::name,
+TV_EXPORT TStreamableClass RMenuBar( TMenuBar::name,
                            TMenuBar::build,
                            __DELTA(TMenuBar)
                          );

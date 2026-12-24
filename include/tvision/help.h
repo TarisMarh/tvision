@@ -16,6 +16,8 @@
 #if !defined( __HELP_H )
 #define __HELP_H
 
+#include <tvision/tvexport.h>
+
 #define Uses_TStreamable
 #define Uses_ipstream
 #define Uses_opstream
@@ -40,7 +42,7 @@
 /*        3 = Selected keyword                                            */
 /* ---------------------------------------------------------------------- */
 
-class THelpViewer : public TScroller
+class TV_EXPORT THelpViewer : public TScroller
 {
 public:
 
@@ -73,7 +75,7 @@ public:
 /*        8 = HelpViewer selected keyword                                 */
 /* ---------------------------------------------------------------------- */
 
-class THelpWindow : public TWindow
+class TV_EXPORT THelpWindow : public TWindow
 {
 
     static const char * _NEAR helpWinTitle;
@@ -86,8 +88,8 @@ public:
 };
 
 
-extern void notAssigned( opstream& s, int value );
+extern TV_EXPORT void notAssigned( opstream& s, int value );
 
-extern TCrossRefHandler crossRefHandler;
+extern TV_EXPORT TCrossRefHandler crossRefHandler;
 
 #endif  // __HELP_H

@@ -16,7 +16,7 @@
 #define Uses_TStreamableClass
 #include <tvision/tv.h>
 
-TStreamableClass RDirCollection( TDirCollection::name,
+TV_EXPORT TStreamableClass RDirCollection( TDirCollection::name,
                                  TDirCollection::build,
                                  __DELTA(TDirCollection)
                                );

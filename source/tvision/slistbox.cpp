@@ -17,7 +17,7 @@
 #include <tvision/tv.h>
 __link( RListViewer )
 
-TStreamableClass RListBox( TListBox::name,
+TV_EXPORT TStreamableClass RListBox( TListBox::name,
                            TListBox::build,
                            __DELTA(TListBox)
                          );
